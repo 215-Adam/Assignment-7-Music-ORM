@@ -1,6 +1,7 @@
 // Import database and model
+const { db, Track } = require("./setup");
 
-// Seed data
+// Sample data
 const sampleTracks = [
   {
     songTitle: "Bohemian Rhapsody",
@@ -100,4 +101,23 @@ const sampleTracks = [
   }
 ];
 
-// Seed database with sample data
+// Seed function
+async function seedDatabase() {
+  try {
+    await db.authenticate();
+    console.log("Connected to database.");
+
+    await Track.bulkCreate(sampleTracks);
+    console.log("Sample tracks inserted successfully.");
+
+    await db.close();
+    console.log("Database connection closed.");
+  } catch (err) {
+    console.error("Error seeding database:", err);
+  }
+}
+
+// If file is run directly, seed database
+if (require.main === module) {
+  seedDatabase();
+}
